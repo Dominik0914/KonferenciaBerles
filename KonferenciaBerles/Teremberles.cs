@@ -23,12 +23,12 @@ namespace KonferenciaBerles
         }
         public int FizetendoOsszeg()
         {
-            int berdij = 0;
+            double berdij = 0;
             if (TeremTipus == "KISTEREM") { berdij = 12000 * BereltOrakSzama; }
             else { berdij = 25000 * BereltOrakSzama; }
             if (KaveSzunet) { berdij += 1800 * ResztvevokSzama; }
-            if (BereltOrakSzama >= 5) { berdij *= (int)0.9; }
-            return berdij;
+            if (BereltOrakSzama >= 6) { berdij *= 0.9; }
+            return (int)berdij;
         }
 
         public override string ToString()
